@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akshara Cinemas, Ravulapalem</title>
+<meta name="description" content="Akshara Cinemas, Ravulapalem. Two screens on NH 16 in Ravulapalem, with Dolby sound and a snack counter. Open since 2015.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<button id="lang" type="button" lang="te" aria-label="తెలుగులో చూడండి" title="తెలుగు"><svg viewBox="-354 -348 708 696" aria-hidden="true" focusable="false"><path d="M301.5 -217.5Q301.5 -183.5 288.5 -161.5Q275.5 -139.5 259.5 -126.5Q236.5 -107.5 197.5 -98.5Q158.5 -89.5 99.5 -89.5H-29.5V-164.5H129.5Q161.5 -164.5 178.0 -168.0Q194.5 -171.5 204.5 -179.5Q212.5 -186.5 216.0 -195.5Q219.5 -204.5 219.5 -216.5Q219.5 -229.5 215.5 -239.5Q211.5 -249.5 203.5 -256.5Q193.5 -264.5 178.5 -268.5Q163.5 -272.5 128.5 -272.5H-233.5V-347.5H122.5Q177.5 -347.5 209.0 -339.5Q240.5 -331.5 263.5 -311.5Q280.5 -296.5 291.0 -274.0Q301.5 -251.5 301.5 -217.5ZM4.5 347.5Q-116.5 347.5 -196.0 315.0Q-275.5 282.5 -314.5 226.0Q-353.5 169.5 -353.5 98.5Q-353.5 42.5 -330.0 0.0Q-306.5 -42.5 -265.5 -66.0Q-224.5 -89.5 -171.5 -89.5Q-129.5 -89.5 -99.5 -74.0Q-69.5 -58.5 -53.5 -30.5Q-37.5 -2.5 -37.5 34.5Q-37.5 95.5 -79.0 132.0Q-120.5 168.5 -195.5 168.5Q-217.5 168.5 -237.5 164.0Q-257.5 159.5 -274.5 152.5Q-291.5 145.5 -306.5 136.5L-299.5 65.5Q-279.5 80.5 -257.0 89.5Q-234.5 98.5 -207.5 98.5Q-158.5 98.5 -138.0 80.5Q-117.5 62.5 -117.5 34.5Q-117.5 8.5 -133.0 -5.0Q-148.5 -18.5 -176.5 -18.5Q-206.5 -18.5 -230.0 -4.5Q-253.5 9.5 -267.5 34.0Q-281.5 58.5 -281.5 89.5V94.5Q-281.5 137.5 -261.0 170.0Q-240.5 202.5 -203.5 224.5Q-166.5 246.5 -115.0 257.5Q-63.5 268.5 -0.5 268.5Q82.5 268.5 137.0 251.5Q191.5 234.5 222.5 207.5Q253.5 180.5 266.0 149.5Q278.5 118.5 278.5 89.5V45.5Q269.5 18.5 245.5 0.0Q221.5 -18.5 186.5 -18.5Q161.5 -18.5 141.0 -4.0Q120.5 10.5 120.5 42.5Q120.5 64.5 136.5 81.5Q152.5 98.5 186.5 98.5Q212.5 98.5 231.5 89.0Q250.5 79.5 262.0 62.0Q273.5 44.5 278.5 21.5L294.5 111.5Q279.5 129.5 262.0 142.5Q244.5 155.5 223.0 162.0Q201.5 168.5 173.5 168.5Q135.5 168.5 105.5 153.5Q75.5 138.5 58.5 111.0Q41.5 83.5 41.5 45.5Q41.5 -10.5 77.0 -42.0Q112.5 -73.5 171.5 -73.5Q177.5 -73.5 185.0 -72.5Q192.5 -71.5 201.5 -69.5Q210.5 -67.5 218.5 -64.5L206.5 -63.5Q184.5 -74.5 155.0 -82.0Q125.5 -89.5 96.5 -93.5Q67.5 -97.5 45.5 -97.5L59.5 -159.5Q136.5 -152.5 192.5 -130.5Q248.5 -108.5 284.0 -75.5Q319.5 -42.5 336.5 -0.5Q353.5 41.5 353.5 90.5Q353.5 145.5 333.0 192.5Q312.5 239.5 270.0 274.0Q227.5 308.5 161.5 328.0Q95.5 347.5 4.5 347.5Z"/></svg></button>
+
+<nav id="topbar">
+  <a href="#top" data-te="హోమ్">top</a>
+  <a href="#screens" data-te="స్క్రీన్లు">screens</a>
+  <a href="#seats" data-te="సీట్లు">seats</a>
+  <a href="#snacks" data-te="స్నాక్స్">snacks</a>
+  <a href="#contact" data-te="కాంటాక్ట్">contact</a>
+</nav>
+
+<header id="top">
+  <div class="stage">
+    <h1 class="wordmark" aria-label="Akshara Cinemas">
+      <span class="line name" data-text="AKSHARA">AKSHARA</span>
+      <span class="line sub" data-text="CINEMAS">CINEMAS</span>
+    </h1>
+    <div class="hint" aria-hidden="true"><span data-te="స్క్రోల్">Scroll</span><i></i></div>
+  </div>
+</header>
+
+<main>
+  <section id="note" class="note-end">
+    <h2 class="glow reveal" data-te='సినిమా అంటే మాకు ప్రాణం'>For the love of cinema</h2>
+    <div class="story">
+      <p class="reveal" data-te='జీవితంలో మరువలేని క్షణాల్లో ఎన్నో చీకటి హాల్లోనే పుట్టాయి. మనవాళ్ల భుజం మీద భుజం వేసి కూర్చుని, తొలి ఫ్రేమ్ కోసం కళ్లప్పగించి చూసిన క్షణాలు. హాల్ మొత్తం ఒక్కసారిగా నవ్విన క్షణం. సెంటిమెంట్ సీన్‌లో కన్నీళ్లు తుడుచుకుంటూ ఏం కాలేదన్నట్టు నటించడం. అపరిచితులంతా కలిసి ఊపిరి బిగబట్టిన క్షణం.'>Some of the best moments of our lives happened in the dark, shoulder to shoulder with people we love, waiting for the first frame. A whole room laughing at the same second. Someone sniffling at the sad part and pretending they didn't. A hall full of strangers holding their breath together.</p>
+      <p class="reveal" data-te='ఆ అనుభవం మాకు ప్రాణం, దాన్ని రావులపాలెం అందరితో పంచుకోవాలని 2015లో అక్షరను మొదలుపెట్టాం. 2019లో కొత్త రూపు ఇచ్చాం, కానీ అసలు మనసు ఎప్పటికీ అదే: ఆ చీకటి, ఆ తొలి ఫ్రేమ్, మీ పక్కన కూర్చున్న మనుషులు.'>We opened Akshara in 2015 because we love that feeling, and we wanted Ravulapalem to have a place to share it. In 2019 we gave it a fresh look, but the heart of it has never moved: the dark, the first frame, and the people sitting next to you.</p>
+      <p class="reveal" data-te='ప్రతి సీటు, ప్రతి స్పీకర్, ప్రతి పాప్‌కార్న్ ప్యాకెట్ ఇక్కడ ఉన్నది మీ సాయంత్రాన్ని ప్రత్యేకంగా మార్చడానికే. ఎలా ఉన్నా రండి, మీకిష్టమైన వాళ్లని తీసుకుని రండి.'>Every seat, every speaker and every bag of popcorn is here because we want your evening to feel a little special. Come as you are, and bring whoever you love.</p>
+      <p class="reveal" data-te='రండి, మా హాల్ మొత్తం మీకు చూపిస్తాం.'>We would love to show you around.</p>
+      <a class="plug reveal" href="#screens" data-te='మా దగ్గర ఏముందో చూడండి'>Look at what we hold</a>
+    </div>
+  </section>
+
+  <section id="screens">
+    <h2 class="glow reveal" data-te='మా స్క్రీన్లు'>Our screens</h2>
+    <p class="lead reveal" data-te='2015 నుంచి మేం అపురూపంగా చూసుకుంటున్న రెండు హాల్స్, 2019లో మళ్లీ కొత్తగా ముస్తాబు చేశాం.'>Two halls we have looked after since 2015, and lovingly made new again in 2019.</p>
+
+    <article class="screen">
+      <div class="photo" id="photo-screen1" role="img" aria-label="Screen 1 hall with blue lighting"></div>
+      <div class="details reveal">
+        <h3 data-te='స్క్రీన్ వన్'>Screen One</h3>
+        <p class="seats" data-te='<span class="glow">182</span> సీట్లు'><span class="glow">182</span> seats</p>
+        <p class="about" data-te='మా పెద్ద హాల్. పెద్ద స్క్రీన్, చుట్టూ నుంచి వచ్చే సౌండ్, వెనక వరుసలో హాయిగా వాలిపోయి కూర్చోవడానికి రిక్లైనర్లు.'>Our bigger hall. A huge picture, sound that wraps all the way around you, and recliners at the back for when you just want to sink in and stay a while.</p>
+        <ul>
+          <li data-te='4K ప్రొజెక్షన్'>4K projection</li>
+          <li data-te='డాల్బీ అట్మాస్ సౌండ్'>Dolby Atmos sound</li>
+          <li data-te='3D షోలు'>3D shows</li>
+          <li data-te='ఫస్ట్ క్లాస్ సీటింగ్'>First Class seating</li>
+          <li data-te='వెనక వరుసలో రిక్లైనర్లు'>Back row recliners</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="screen flip">
+      <div class="photo" id="photo-screen2" role="img" aria-label="Screen 2 hall with red walls"></div>
+      <div class="details reveal">
+        <h3 data-te='స్క్రీన్ టూ'>Screen Two</h3>
+        <p class="seats" data-te='<span class="glow">150</span> సీట్లు'><span class="glow">150</span> seats</p>
+        <p class="about" data-te='మా చిన్న హాల్, కాస్త దగ్గరగా ఉంటుంది, ఇంట్లో సోఫాలో కలిసి చూస్తున్నట్టు. ఫస్ట్ క్లాస్‌లో కూర్చోండి, లేదా వెనక బాక్స్ సీట్ తీసుకుని మీ లోకంలో మీరు ఉండండి.'>Our smaller hall, and a closer one, almost like watching together on the same sofa. Settle into First Class, or take a box seat at the back and have a little world of your own.</p>
+        <ul>
+          <li data-te='2K ప్రొజెక్షన్'>2K projection</li>
+          <li data-te='డాల్బీ 7.1 సరౌండ్ సౌండ్'>Dolby 7.1 surround sound</li>
+          <li data-te='ఫస్ట్ క్లాస్ సీటింగ్'>First Class seating</li>
+          <li data-te='ప్రొజెక్టర్ పక్కన ఆరు బాక్స్ సీట్లు'>Six box seats beside the projector</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section id="seats">
+    <h2 class="glow reveal" data-te='మీ సీటు కనుక్కోండి'>Find your seat</h2>
+    <p class="lead reveal" data-te='అందరికీ ఒక ఫేవరెట్ సీటు ఉంటుంది. హాల్ ఎంచుకుని, సీట్ల మీద తాకి చూడండి, మీది దొరుకుతుంది.'>Everyone has a favourite seat. Pick a hall, tap around, and find yours.</p>
+    <div class="explorer reveal" id="explorer">
+      <div class="hall-tabs" role="tablist" aria-label="Hall">
+        <button role="tab" id="tab-one" data-hall="one" aria-selected="true" data-te='స్క్రీన్ వన్<small>182 సీట్లు</small>'>Screen One<small>182 seats</small></button>
+        <button role="tab" id="tab-two" data-hall="two" aria-selected="false" data-te='స్క్రీన్ టూ<small>150 సీట్లు</small>'>Screen Two<small>150 seats</small></button>
+      </div>
+      <div class="readout" aria-live="polite">
+        <p class="r-seat" id="r-seat">Pick a seat</p>
+        <p class="r-class" id="r-class">&nbsp;</p>
+        <p class="r-view" id="r-view">Tap a seat and we will tell you what it is like to sit there.</p>
+      </div>
+      <div class="plan" id="plan" tabindex="0" aria-label="Seat map. Use the arrow keys to move between seats.">
+        <p class="plan-label" data-te='హాల్ వెనక వైపు'>Back of the hall</p>
+        <div class="rows" id="rows"></div>
+        <div class="screen-bar" aria-hidden="true"></div>
+        <p class="screen-label" data-te='స్క్రీన్'>Screen</p>
+      </div>
+      <ul class="legend" id="legend" aria-hidden="true"></ul>
+      <noscript><p class="note">The seat map needs JavaScript.</p></noscript>
+      <p class="note" data-te='మీ సీట్లు <a class="bms" href="https://in.bookmyshow.com/cinemas/RVPL/akshara-cinemas-dolby-atmos-ravulapalem/buytickets/AKSR/20261216" target="_blank" rel="noopener">BookMyShow</a>లో బుక్ చేసుకోండి, లేదా డైరెక్ట్‌గా కౌంటర్‌కి వచ్చేయండి. మిమ్మల్ని చూస్తే మాకు సంతోషం.'>Book your seats on <a class="bms" href="https://in.bookmyshow.com/cinemas/RVPL/akshara-cinemas-dolby-atmos-ravulapalem/buytickets/AKSR/20261216" target="_blank" rel="noopener">BookMyShow</a>, or just come to the counter. We will be glad to see you.</p>
+    </div>
+  </section>
+
+  <section id="snacks">
+    <h2 class="glow reveal" data-te='స్నాక్స్'>Snacks</h2>
+    <p class="lead reveal" data-te='చేతిలో ఏదైనా వేడివేడిగా ఉంటే సినిమా ఇంకా బాగుంటుంది'>Because a film is better with something warm in your hands</p>
+    <dl class="credits">
+      <div class="credit reveal">
+        <dt data-te='పాప్‌కార్న్'>Popcorn</dt>
+        <dd><ul><li data-te='సాల్టెడ్'>Salted</li><li data-te='చీజ్'>Cheese</li></ul></dd>
+      </div>
+      <div class="credit reveal">
+        <dt data-te='బర్గర్లు'>Burgers</dt>
+        <dd><ul><li data-te='వెజ్'>Veg</li><li data-te='చీజ్'>Cheese</li><li data-te='చికెన్'>Chicken</li></ul></dd>
+      </div>
+      <div class="credit reveal">
+        <dt data-te='హాట్ స్నాక్స్'>Hot snacks</dt>
+        <dd><ul><li data-te='సమోసాలు'>Samosas</li><li data-te='పఫ్‌లు'>Puffs</li><li data-te='క్రంచీ చికెన్'>Crunchy chicken</li></ul></dd>
+      </div>
+      <div class="credit reveal">
+        <dt data-te='డ్రింక్స్'>Drinks</dt>
+        <dd><ul><li data-te='కోకా-కోలా'>Coca-Cola</li><li data-te='థమ్స్ అప్'>Thums Up</li><li data-te='స్ప్రైట్'>Sprite</li><li data-te='ఫాంటా'>Fanta</li><li data-te='లింకా'>Limca</li><li data-te='మాజా'>Maaza</li><li data-te='కిన్లీ వాటర్'>Kinley water</li></ul><small data-te='కప్పుల్లో, బాటిల్స్‌లో'>In cups and bottles</small></dd>
+      </div>
+    </dl>
+  </section>
+
+  <section id="contact">
+    <h2 class="glow reveal" data-te='మమ్మల్ని కలవండి'>Come and see us</h2>
+    <p class="lead reveal" data-te='లైట్లు డిమ్ అయ్యాయి, సీట్లు రెడీ.'>The lights are low and the seats are ready.</p>
+    <p class="warm reveal" data-te='శుక్రవారం రాత్రి హౌస్‌ఫుల్ అయినా, వారం మధ్యలో ప్రశాంతమైన సాయంత్రమైనా, మీ కోసం ఒక సీటు ఎప్పుడూ ఉంటుంది. ఫోన్ చేయండి, ఆన్‌లైన్‌లో బుక్ చేసుకోండి, లేదా డైరెక్ట్‌గా వచ్చేయండి. మిగతాది మేం చూసుకుంటాం.'>Whether it is a packed Friday night or a quiet weekday evening, there is always a seat waiting for you. Call us, book online, or simply walk in, and we will look after the rest.</p>
+
+    <div class="visit reveal">
+      <div class="visit-col">
+        <p class="label" data-te='మేమున్న చోటు'>Find us</p>
+        <p class="addr" data-te='అక్షర సినిమాస్<br>NH 16, రావులపాలెం'>Akshara Cinemas<br>NH 16, Ravulapalem</p>
+        <a class="textlink" href="https://www.google.com/maps/search/?api=1&amp;query=Akshara+Cinemas+Ravulapalem" target="_blank" rel="noopener" data-te='దారి చూడండి'>Get directions</a>
+      </div>
+      <div class="visit-col">
+        <p class="label" data-te='ఫోన్ చేయండి, లేదా డైరెక్ట్‌గా వచ్చేయండి'>Call us, or just walk in</p>
+        <p class="phone"><a href="tel:+919854111234">98541 11234</a></p>
+        <a class="textlink bms" href="https://in.bookmyshow.com/cinemas/RVPL/akshara-cinemas-dolby-atmos-ravulapalem/buytickets/AKSR/20261216" target="_blank" rel="noopener" data-te='BookMyShowలో బుక్ చేయండి'>Book on BookMyShow</a>
+      </div>
+    </div>
+
+    <div class="signoff reveal">
+      <p class="te" lang="te-Latn" data-te='అతిథి మర్యాదలో&hellip; <a class="tl" href="https://en.wikipedia.org/wiki/Pushpa:_The_Rise" target="_blank" rel="noopener">తగ్గేదేలే</a>'>Hospitality lo&hellip; <a class="tl" href="https://en.wikipedia.org/wiki/Pushpa:_The_Rise" target="_blank" rel="noopener">thaggedhe le</a></p>
+      <p class="te-en" data-te="">We won&rsquo;t back down when it comes to hospitality.</p>
+    </div>
+  </section>
+</main>
+
+<footer data-te='అక్షర సినిమాస్ &middot; రావులపాలెం &middot; 2015 నుంచి &middot; సినిమా అంటే ప్రాణం'>Akshara Cinemas &middot; Ravulapalem &middot; Since 2015 &middot; Made for the love of cinema</footer>
+<script>
+document.documentElement.classList.add('js');
+
+// Today's date in India, as YYYYMMDD, so the booking link never points at an old day
+const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }).replaceAll('-', '');
+document.querySelectorAll('.bms').forEach(a => a.href = a.href.replace(/\d{8}$/, today));
+
+// Fade sections in as they appear
+const seen = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
+}), { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => seen.observe(el));
+
+// Section dividers draw in as each section arrives
+const lines = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('on'); lines.unobserve(e.target); }
+}), { rootMargin: '0px 0px -25% 0px' });
+document.querySelectorAll('main section').forEach(el => lines.observe(el));
+
+// Cinema-style cut: fade to black, move, fade back in
+const cut = document.createElement('div');
+cut.id = 'cut';
+document.body.appendChild(cut);
+document.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', e => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  e.preventDefault();
+  const hash = link.getAttribute('href');
+  cut.classList.add('dark');
+  setTimeout(() => {
+    document.querySelector(hash).scrollIntoView({ behavior: 'instant' });
+    history.pushState(null, '', hash);
+    updateBar();
+    cut.classList.remove('dark');
+  }, 480);
+}));
+
+// Hero: AKSHARA CINEMAS comes in at the centre of the screen on its own, lights up, and settles.
+// Only once it is fully in do the stars and the scroll hint appear, together. Scrolling afterwards is plain native scrolling.
+const hero = document.getElementById('top');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const heroEase = t => t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+const heroSmooth = t => t * t * (3 - 2 * t);
+const lo = v => Math.max(0.003, v).toFixed(3);
+const wrap = hero.querySelector('.wordmark');
+const hint = hero.querySelector('.hint');
+const rows = [...wrap.querySelectorAll('.line')].map(line => {
+  const text = line.dataset.text;
+  line.textContent = '';
+  const make = cls => { const s = document.createElement('span'); s.className = 'layer ' + cls; s.setAttribute('aria-hidden', 'true'); s.textContent = text; return s; };
+  const row = { line, halo: make('l-halo'), base: make('l-base'), lit: make('l-lit'), glow: make('l-glow'), burn: make('l-burn') };
+  line.append(row.halo, row.base, row.lit, row.glow, row.burn);
+  return row;
+});
+wrap.classList.add('built');
+
+// final size: a modest wordmark in the middle of the screen, never bigger than about half the width
+function fitName() {
+  wrap.style.setProperty('--fit', '1');
+  const fs = parseFloat(getComputedStyle(rows[0].base).fontSize) || 1;
+  const w = rows[0].base.offsetWidth - 0.12 * fs, h = wrap.offsetHeight || 1;
+  const frac = innerWidth < 700 ? 0.8 : 0.5;
+  const fit = Math.min(1, (innerWidth * frac) / Math.max(1, w), (innerHeight * 0.34) / h);
+  wrap.style.setProperty('--fit', fit.toFixed(4));
+}
+addEventListener('resize', fitName);
+document.fonts.ready.then(fitName);
+fitName();
+
+// The entrance itself is a CSS animation (see style.css). When it ends, the stars and the scroll hint arrive together.
+let heroReady = false;
+function heroDone() {
+  if (heroReady) return;
+  heroReady = true;
+  document.documentElement.classList.add('ready');
+  if (scrollY > 20) hint.classList.add('gone');
+}
+if (calm) heroDone();
+else {
+  rows[0].base.addEventListener('animationend', heroDone, { once: true });
+  setTimeout(heroDone, 4200);   // safety net
+}
+addEventListener('scroll', () => { if (heroReady) hint.classList.toggle('gone', scrollY > 20); }, { passive: true });
+
+// cursor light on the letters (a pool of light under the pointer, no movement of the text itself)
+if (!calm) (function () {
+  let tx = 0, ty = 0, sx = 0, sy = 0, running = false, first = true;
+  addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; if (first) { sx = tx; sy = ty; first = false; } if (!running && scrollY < hero.offsetHeight) { running = true; requestAnimationFrame(loop); } }, { passive: true });
+  function loop() {
+    if (scrollY > hero.offsetHeight || document.hidden) { running = false; return; }
+    sx += (tx - sx) * 0.16; sy += (ty - sy) * 0.16;
+    for (const r of rows) {
+      const box = r.line.getBoundingClientRect(), k = box.width / Math.max(1, r.line.offsetWidth);
+      r.lit.style.setProperty('--lx', ((sx - box.left) / k).toFixed(1) + 'px');
+      r.lit.style.setProperty('--ly', ((sy - box.top) / k).toFixed(1) + 'px');
+    }
+    if (Math.abs(tx - sx) < 0.3 && Math.abs(ty - sy) < 0.3) { running = false; return; }
+    requestAnimationFrame(loop);
+  }
+})();
+
+// Top bar appears after the hero and underlines the current section
+const bar = document.getElementById('topbar');
+const links = [...bar.querySelectorAll('a')];
+function updateBar() {
+  bar.classList.toggle('show', scrollY > hero.offsetHeight - innerHeight * 0.4);
+  const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+  let current = links[0];
+  links.forEach(link => {
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target.getBoundingClientRect().top < innerHeight * 0.4) current = link;
+  });
+  if (atEnd) current = links[links.length - 1];
+  links.forEach(link => link.classList.toggle('active', link === current));
+}
+addEventListener('scroll', updateBar, { passive: true });
+updateBar();
+
+// Starfield: three depth layers, soft glow on the nearest stars. Fixed in place, no scroll parallax.
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TINTS = [[255, 244, 220], [255, 244, 220], [255, 236, 205], [232, 200, 190], [205, 220, 255]];
+const sprites = TINTS.map(([r, g, b]) => {
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const x = c.getContext('2d'), g2 = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g2.addColorStop(0, `rgba(${r},${g},${b},1)`); g2.addColorStop(0.12, `rgba(${r},${g},${b},.55)`);
+  g2.addColorStop(0.4, `rgba(${r},${g},${b},.12)`); g2.addColorStop(1, `rgba(${r},${g},${b},0)`);
+  x.fillStyle = g2; x.fillRect(0, 0, 64, 64); return c;
+});
+let stars = [], width = 0, height = 0;
+function resize() {
+  const ratio = Math.min(devicePixelRatio || 1, 2);
+  const rebuild = innerWidth !== width;
+  width = innerWidth; height = innerHeight;
+  canvas.width = width * ratio; canvas.height = height * ratio;
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  if (rebuild) {
+    const count = Math.round(width * height / 4200);
+    stars = Array.from({ length: count }, (_, i) => {
+      const roll = Math.random(), z = roll < 0.72 ? 0.25 : roll < 0.95 ? 0.55 : 1;
+      return {
+        x: Math.random() * width, y: Math.random() * height, z,
+        r: z === 1 ? 0.9 + Math.random() * 0.7 : z === 0.55 ? 0.5 + Math.random() * 0.4 : 0.3 + Math.random() * 0.3,
+        tint: Math.random() < 0.8 ? 0 : 1 + Math.floor(Math.random() * 4),
+        base: z === 1 ? 0.7 : z === 0.55 ? 0.45 : 0.28 + Math.random() * 0.15,
+        phase: Math.random() * 6.3, speed: 0.0004 + Math.random() * 0.0009, drift: 0.004 + Math.random() * 0.006
+      };
+    });
+  }
+  draw(0);
+}
+function draw(time) {
+  ctx.clearRect(0, 0, width, height);
+  for (const s of stars) {
+    const y = ((s.y - (still ? 0 : time * s.drift * s.z)) % height + height) % height;
+    const tw = still ? 0 : Math.sin(time * s.speed + s.phase);
+    const a = Math.min(1, s.base + tw * (s.z === 1 ? 0.25 : 0.14));
+    const t = TINTS[s.tint];
+    if (s.z === 1) {
+      ctx.globalAlpha = a * 0.55;
+      const d = s.r * 9; ctx.drawImage(sprites[s.tint], s.x - d / 2, y - d / 2, d, d);
+    }
+    ctx.globalAlpha = a;
+    ctx.fillStyle = `rgb(${t[0]},${t[1]},${t[2]})`;
+    ctx.beginPath(); ctx.arc(s.x, y, s.r, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+addEventListener('resize', resize);
+resize();
+if (!still) requestAnimationFrame(function loop(time) { if (heroReady && !document.hidden) draw(time); requestAnimationFrame(loop); });
+
+// Now showing: the films come from data/films.json (rebuilt by tools/update-films.mjs).
+// If the file can't be loaded, the films written in the page stay as they are.
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function whenLabel(release) {
+  if (!release || release <= new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' })) return 'In cinemas now';
+  return 'From ' + new Date(release + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+}
+async function loadFilms() {
+  try {
+    const box = document.querySelector('.films');
+    if (!box) return;
+    const res = await fetch('data/films.json?' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) return;
+    const { films } = await res.json();
+    if ( !Array.isArray(films) || !films.length) return;
+    box.classList.toggle('many', films.length > 2);
+    box.innerHTML = films.slice(0, 4).map(f => `
+      <article class="film reveal" style="flex-grow:${Math.round((f.width / f.height || 0.75) * 1000)}">
+        ${f.poster ? `<img src="${esc(f.poster)}" width="${esc(f.width)}" height="${esc(f.height)}" alt="${esc(f.title)} poster">` : ''}
+        <p class="when">${esc(whenLabel(f.release))}</p>
+        <h3>${esc(f.title)}</h3>
+        <p>${esc(f.blurb)}</p>
+      </article>`).join('');
+    box.querySelectorAll('.reveal').forEach(el => seen.observe(el));
+  } catch { /* offline or file missing: keep the page as written */ }
+}
+
+loadFilms();
+
+// Language: English by default, Telugu with the toggle at the top right
+let LANG = 'en';
+const L = (en, te) => LANG === 'te' ? te : en;
+const KIND_TE = { first: 'ఫస్ట్ క్లాస్', recliner: 'రిక్లైనర్లు', box: 'బాక్స్ సీట్లు' };
+const SOUND_TE = { 'Dolby Atmos': 'డాల్బీ అట్మాస్', 'Dolby 7.1 surround': 'డాల్బీ 7.1 సరౌండ్' };
+
+// Seat explorer: the hall lights up from the screen outwards, row by row.
+// Screen One follows the real seating plan; Screen Two: 144 First Class seats plus six box seats beside the projector; the exact rows are a placeholder until the real plan is added.
+const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+const HALLS = {
+  one: {
+    cols: 18, sound: 'Dolby Atmos', kind: { first: 'First Class', recliner: 'Recliners' },
+    rows: 'ABCDEFGHIJKL'.split('').map(id => ({
+      id, cls: id === 'A' ? 'recliner' : 'first',
+      cols: id === 'A' ? range(1, 18) : 'FGH'.includes(id) ? [...range(1, 8), ...range(11, 14)] : [...range(1, 8), ...range(11, 18)]
+    }))
+  },
+  two: {
+    cols: 14, sound: 'Dolby 7.1 surround', kind: { first: 'First Class', box: 'Box seating' },
+    rows: [
+      { id: 'A', cls: 'box', cols: [3, 4, 5, 10, 11, 12], projector: 7 },   // six box seats, either side of the projector
+      ...'BCDEFGHIJKLM'.split('').map(id => ({ id, cls: 'first', cols: [...range(1, 3), ...range(5, 10), ...range(12, 14)] }))
+    ]
+  }
+};
+const plan = document.getElementById('plan'), rowsEl = document.getElementById('rows');
+const rSeat = document.getElementById('r-seat'), rClass = document.getElementById('r-class'), rView = document.getElementById('r-view');
+const tabs = [...document.querySelectorAll('.hall-tabs button')];
+let hallKey = 'one', rowEls = [], active = null, seatsVisible = false, settleTimer;
+
+function seatInfo(el) {
+  const hall = HALLS[hallKey], R = hall.rows.length, i = +el.dataset.r, col = +el.dataset.col, n = +el.dataset.n;
+  const row = hall.rows[i];
+  const depth = (R - 1 - i) / (R - 1);                       // 0 at the screen, 1 at the back wall
+  const side = Math.abs(col - (hall.cols + 1) / 2) / (hall.cols / 2); // 0 centred, 1 at the wall
+  const best = el.classList.contains('best');
+  const pickOne = list => L(...list[(i * 3 + n) % list.length]);   // same seat, same note, but neighbours read differently
+  const aisle = (!row.cols.includes(col - 1) && col > 1) || (!row.cols.includes(col + 1) && col < hall.cols);
+  const wall = col === 1 || col === hall.cols;
+  const kind = c => L(hall.kind[c], KIND_TE[c]);
+  const sound = L(hall.sound, SOUND_TE[hall.sound]);
+
+  if (row.cls === 'box') return {
+    title: L(`Box · Seat ${n}`, `బాక్స్ · సీటు ${n}`), klass: kind('box'),
+    text: L('A nook at the very back, beside the projector, with nobody behind you. Glance over your shoulder when the lights go down and you can watch the beam leave the lens.',
+            'చివర్లో, ప్రొజెక్టర్ పక్కన ఒక ప్రత్యేకమైన మూల, మీ వెనక ఎవరూ ఉండరు. లైట్లు ఆరినప్పుడు వెనక్కి తిరిగి చూస్తే లెన్స్ నుంచి వెలుగు బయటకు రావడం కనిపిస్తుంది.')
+  };
+  if (row.cls === 'recliner') return {
+    title: L(`Row ${row.id} · Seat ${n}`, `వరుస ${row.id} · సీటు ${n}`), klass: kind('recliner'),
+    text: L('Back row, and it leans. Push back and the world narrows to the screen, with every head in front of you below your sightline. Made for a long film. Yes, people nod off in these.',
+            'వెనక వరుస, పైగా వాలిపోయే సీటు. వెనక్కి వాలితే మీకు స్క్రీన్ తప్ప ఇంకేమీ కనిపించదు, ముందున్న తలలన్నీ మీ కంటి కింద ఉంటాయి. పెద్ద సినిమాలకి పర్ఫెక్ట్. అవునండి, ఇందులో కొందరికి నిద్ర పడుతుంది కూడా.')
+  };
+
+  const feel = depth < 0.25
+    ? pickOne([['Close enough to feel the film more than watch it. The screen rises over you like a hillside.', 'సినిమాని చూడటం కాదు, అనుభవించేంత దగ్గర. స్క్రీన్ మీ మీదికి కొండలా లేస్తుంది.'],
+               ['Almost under the picture. Faces are bigger than life, and every crash lands a beat early.', 'స్క్రీన్‌కి దాదాపు కింద. ముఖాలు రియల్ కంటే పెద్దగా కనిపిస్తాయి, ప్రతి ఫైట్ ఒక్క క్షణం ముందే తగులుతుంది.']])
+    : depth < 0.5
+    ? pickOne([['Close, but not crushing. The picture fills your eyes, and the corners need only a small turn of the head.', 'దగ్గరే, కానీ ఇబ్బంది లేదు. స్క్రీన్ మీ కళ్లనిండా ఉంటుంది, మూలలు చూడాలంటే కొంచెం తల తిప్పితే చాలు.'],
+               ['Near enough to be inside the film, with the room fading out around you.', 'సినిమాలోపలే ఉన్నట్టు అనిపించేంత దగ్గర, చుట్టూ హాల్ మెల్లగా మాయమైపోతుంది.']])
+    : depth < 0.8
+    ? pickOne([['Where picture and sound meet. Your eyes take the whole frame without a turn.', 'సౌండ్, పిక్చర్ రెండూ కరెక్ట్‌గా కలిసే చోటు. తల తిప్పకుండానే మొత్తం ఫ్రేమ్ కనిపిస్తుంది.'],
+               ['The middle of the hall, where the film was made to be seen.', 'హాల్ మధ్యలో, సినిమా చూడాల్సిన అసలైన చోటు ఇదే.']])
+    : pickOne([['Far enough back to see the whole frame at once, with your neck at rest and the room breathing along with the film.', 'మొత్తం ఫ్రేమ్ ఒకేసారి కనిపించేంత వెనక, మెడకి రెస్ట్, హాల్ అంతా సినిమాతో పాటే ఊపిరి పీలుస్తున్నట్టు ఉంటుంది.'],
+               ['A calm seat near the back. The picture settles in front of you like a painting.', 'వెనక వైపు హాయిగా ఉండే సీటు. పెయింటింగ్‌లా స్క్రీన్ మీ ముందు నిలిచి ఉంటుంది.']]);
+  const detail = wall ? L('Next to the wall, so the screen comes at you at an angle. Fine for a casual evening, not for a film you want to see just so.', 'గోడ పక్కన, అందుకే స్క్రీన్ కొంచెం ఏటవాలుగా కనిపిస్తుంది. సరదాగా చూడటానికి బానే ఉంటుంది, కానీ సినిమాని పర్ఫెక్ట్‌గా చూడాలంటే కాదు.')
+    : aisle ? L('On the aisle: room to stretch a leg, and a quiet walk out for popcorn without climbing over anyone.', 'దారి పక్కన: కాళ్లు చాచుకోవచ్చు, పాప్‌కార్న్ కోసం ఎవరినీ దాటకుండా హాయిగా బయటకు వెళ్లొచ్చు.')
+    : best ? L(`Our pick of the hall: dead centre for the ${sound} sound, which reaches you evenly from every side.`, `హాల్‌లో మా ఫేవరెట్: సరిగ్గా మధ్యలో, ${sound} సౌండ్ మీకు అన్ని వైపుల నుంచి సమానంగా వస్తుంది.`)
+    : side > 0.4 ? L('A little off centre, so the picture leans toward you. You stop noticing after the first scene.', 'కొంచెం పక్కకి ఉంటుంది, అందుకే స్క్రీన్ మీ వైపు వాలినట్టు ఉంటుంది. మొదటి సీన్ తర్వాత మీకే తెలియదు.')
+    : depth < 0.25 ? L('Best on big release days, when the whistles and cheers start here. Your neck will notice a long film.', 'పెద్ద హీరో సినిమాల రిలీజ్ రోజున ఈలలు, కేకలు ఇక్కడి నుంచే మొదలవుతాయి. పెద్ద సినిమా అయితే మెడ మాత్రం నొప్పి పెడుతుంది.')
+    : depth < 0.5 ? L('Great for songs and big action, where you want the size.', 'పాటలకి, భారీ యాక్షన్‌కి సూపర్, సైజ్ కావాలంటే ఇదే.')
+    : depth < 0.8 ? L(`Straight down the middle, so the ${sound} sound reaches you evenly.`, `సరిగ్గా నడుమ, అందుకే ${sound} సౌండ్ సమానంగా వినిపిస్తుంది.`)
+    : L('The easy seat for a long film, and the quickest way out when the credits roll.', 'పెద్ద సినిమాకి హాయైన సీటు, క్రెడిట్స్ పడగానే బయటకు వెళ్లడం కూడా తేలిక.');
+  return {
+    title: L(`Row ${row.id} · Seat ${n}`, `వరుస ${row.id} · సీటు ${n}`),
+    klass: kind(row.cls) + (best ? L(' · Best view', ' · బెస్ట్ వ్యూ') : ''),
+    text: feel + ' ' + detail
+  };
+}
+function pick(el) {
+  if (!el || el === active) return;
+  active?.classList.remove('on');
+  active = el; el.classList.add('on');
+  const info = seatInfo(el);
+  rSeat.textContent = info.title; rClass.textContent = info.klass; rView.textContent = info.text;
+}
+function readoutIdle() {
+  rSeat.textContent = L('Pick a seat', 'ఒక సీటు ఎంచుకోండి'); rClass.innerHTML = '&nbsp;';
+  rView.textContent = L('Tap a seat and we will tell you what it is like to sit there.', 'ఏదైనా సీటు మీద తాకండి, అక్కడ కూర్చుంటే ఎలా ఉంటుందో చెబుతాం.');
+}
+function legendFor(hall) {
+  document.getElementById('legend').innerHTML = `<li><i class="best"></i>${L('Best view', 'బెస్ట్ వ్యూ')}</li>` +
+    Object.entries(hall.kind).map(([c, name]) => `<li><i class="${c === 'first' ? '' : c}"></i>${L(name, KIND_TE[c])}</li>`).join('');
+}
+function drawHall(key) {
+  hallKey = key; active = null; clearTimeout(settleTimer);
+  const hall = HALLS[key], R = hall.rows.length, mid = (hall.cols + 1) / 2;
+  plan.classList.remove('lit', 'settled');
+  plan.style.setProperty('--cols', hall.cols);
+  rowsEl.innerHTML = hall.rows.map((row, i) => {
+    const depth = (R - 1 - i) / (R - 1);
+    const seats = row.cols.map((col, n) => {
+      const best = depth >= 0.5 && depth <= 0.78 && Math.abs(col - mid) < hall.cols * 0.2;
+      const delay = calm ? 0 : Math.round((R - 1 - i) * 80 + Math.abs(col - mid) * 14);
+      return `<span class="seat ${row.cls}${best ? ' best' : ''}" style="grid-column:${col};--d:${delay}ms" data-r="${i}" data-n="${n + 1}" data-col="${col}"></span>`;
+    }).join('');
+    const lens = row.projector ? `<span class="projector" style="grid-column:${row.projector}/span 2"><i></i><b>${L('Projector', 'ప్రొజెక్టర్')}</b></span>` : '';
+    return `<div class="srow"><span class="rl">${row.id}</span><div class="seatline">${seats}${lens}</div><span class="rl">${row.id}</span></div>`;
+  }).join('');
+  rowEls = [...rowsEl.querySelectorAll('.seatline')].map(r => [...r.children]);
+  readoutIdle(); legendFor(hall);
+  if (seatsVisible) lightHall();
+}
+function lightHall() {
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    plan.classList.add('lit');
+    settleTimer = setTimeout(() => plan.classList.add('settled'), calm ? 0 : HALLS[hallKey].rows.length * 80 + 1900);
+  }));
+}
+tabs.forEach(tab => tab.addEventListener('click', () => {
+  tabs.forEach(t => t.setAttribute('aria-selected', t === tab));
+  drawHall(tab.dataset.hall);
+}));
+plan.addEventListener('pointerover', e => pick(e.target.closest('.seat')));
+plan.addEventListener('click', e => pick(e.target.closest('.seat')));
+plan.addEventListener('focus', () => { if (!active) pick(rowEls[Math.floor(rowEls.length * 0.4)][0].parentElement.querySelector('.best') || rowEls[0][0]); });
+plan.addEventListener('keydown', e => {
+  if (!active || !e.key.startsWith('Arrow')) return;
+  e.preventDefault();
+  const r = +active.dataset.r, row = rowEls[r], idx = row.indexOf(active);
+  let next = null;
+  if (e.key === 'ArrowLeft') next = row[idx - 1];
+  if (e.key === 'ArrowRight') next = row[idx + 1];
+  if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+    const other = rowEls[r + (e.key === 'ArrowUp' ? -1 : 1)];
+    if (other) next = other.reduce((a, b) => Math.abs(b.dataset.col - active.dataset.col) < Math.abs(a.dataset.col - active.dataset.col) ? b : a);
+  }
+  pick(next);
+});
+drawHall('one');
+new IntersectionObserver((entries, obs) => {
+  if (entries.some(e => e.isIntersecting)) { seatsVisible = true; lightHall(); obs.disconnect(); }
+}, { threshold: 0.15, rootMargin: '0px 0px -12% 0px' }).observe(document.getElementById('explorer'));
+
+
+
+// Language toggle: swaps every marked piece of text between English and Telugu, and remembers the choice
+const langBtn = document.getElementById('lang');
+const TE_MARK = langBtn.innerHTML;   // the Telugu letters as an outline, so the toggle is centred exactly whatever font the visitor has
+const HERO_TEXT = { en: ['AKSHARA', 'CINEMAS'], te: ['అక్షర', 'సినిమాస్'] };
+const PAGE_TEXT = {
+  en: { title: 'Akshara Cinemas, Ravulapalem', desc: 'Akshara Cinemas, Ravulapalem. Two screens on NH 16 in Ravulapalem, with Dolby sound and a snack counter. Open since 2015.', brand: 'Akshara Cinemas', tabs: 'Hall', plan: 'Seat map. Use the arrow keys to move between seats.', label: 'తెలుగులో చూడండి' },
+  te: { title: 'అక్షర సినిమాస్, రావులపాలెం', desc: 'అక్షర సినిమాస్, రావులపాలెం. NH 16 మీద రెండు స్క్రీన్లు, డాల్బీ సౌండ్, స్నాక్స్ కౌంటర్. 2015 నుంచి.', brand: 'అక్షర సినిమాస్', tabs: 'హాల్', plan: 'సీట్ల మ్యాప్. సీట్ల మధ్య వెళ్లడానికి బాణం కీలు వాడండి.', label: 'View in English' }
+};
+function setLang(next) {
+  LANG = next;
+  const P = PAGE_TEXT[next];
+  document.documentElement.lang = next;
+  document.title = P.title;
+  document.querySelector('meta[name="description"]')?.setAttribute('content', P.desc);
+  document.querySelectorAll('[data-te]').forEach(el => {
+    if (el.dataset.en === undefined) el.dataset.en = el.innerHTML;
+    el.innerHTML = next === 'te' ? el.dataset.te : el.dataset.en;
+  });
+  document.querySelectorAll('.bms').forEach(a => a.href = a.href.replace(/\d{8}$/, today));
+  rows.forEach((r, i) => [r.halo, r.base, r.lit, r.glow, r.burn].forEach(s => { s.textContent = HERO_TEXT[next][i]; }));
+  wrap.setAttribute('aria-label', P.brand);
+  document.querySelector('.hall-tabs').setAttribute('aria-label', P.tabs);
+  plan.setAttribute('aria-label', P.plan);
+  if (next === 'te') langBtn.textContent = 'EN'; else langBtn.innerHTML = TE_MARK;
+  langBtn.setAttribute('aria-label', P.label); langBtn.lang = next === 'te' ? 'en' : 'te';
+  document.querySelectorAll('.projector b').forEach(b => { b.textContent = L('Projector', 'ప్రొజెక్టర్'); });
+  legendFor(HALLS[hallKey]);
+  if (active) { const info = seatInfo(active); rSeat.textContent = info.title; rClass.textContent = info.klass; rView.textContent = info.text; }
+  else readoutIdle();
+  fitName();
+  try { localStorage.setItem('akshara-lang', next); } catch { /* private window: fine */ }
+}
+langBtn.addEventListener('click', () => setLang(LANG === 'te' ? 'en' : 'te'));
+try { if (localStorage.getItem('akshara-lang') === 'te') setLang('te'); } catch { /* ignore */ }
+
+</script>
+</body>
+</html>
